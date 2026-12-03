@@ -1,6 +1,4 @@
-<div align="center">
 
-![DataForge AI Banner](assets/hero-banner.png)
 
 # DataForge AI
 
