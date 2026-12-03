@@ -1,0 +1,7 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Compunnel logo</title>
+  <desc id="desc">Blue square Compunnel logo with white bracket mark and wordmark.</desc>
+  <rect width="200" height="200" fill="#1500C8"/>
+  <path d="M20 68H82V76H29V124H82V132H20V68Z" fill="white"/>
+  <text x="45" y="112" fill="white" font-family="Outfit, Arial, sans-serif" font-size="25" font-weight="700">Compunnel</text>
+</svg>

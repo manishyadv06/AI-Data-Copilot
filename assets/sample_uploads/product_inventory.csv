@@ -1,0 +1,11 @@
+sku,product_name,category,supplier,warehouse,stock_on_hand,reorder_level,unit_cost,list_price,last_restock_date,days_since_last_sale,is_active
+SKU-1001,Data Quality Toolkit,Analytics,Nova Metrics,Mumbai,42,15,120.00,249.00,2026-07-24,2,true
+SKU-1002,Cloud Warehouse Starter,Storage,CloudNest,Delhi,18,20,72.50,149.50,2026-07-18,5,true
+SKU-1003,Metadata Scanner,Governance,LineScale,Bengaluru,11,12,210.00,399.00,2026-06-29,9,true
+SKU-1004,Pipeline Monitor,ETL,FlowWorks,Pune,55,25,44.00,89.00,2026-08-01,1,true
+SKU-1005,SQL Assistant Pro,Analytics,Nova Metrics,Mumbai,7,10,85.00,179.00,2026-07-10,14,true
+SKU-1006,Access Audit Pack,Security,SecureLake,Hyderabad,29,15,60.00,129.00,2026-07-28,4,true
+SKU-1007,Lineage Mapper,Governance,LineScale,Bengaluru,13,8,150.00,299.00,2026-07-15,6,true
+SKU-1008,Schema Drift Guard,ETL,FlowWorks,Pune,5,10,95.00,199.00,2026-06-20,21,true
+SKU-1009,Cost Optimizer,Storage,CloudNest,Delhi,31,18,110.00,229.00,2026-07-30,3,true
+SKU-1010,PII Detector,Security,SecureLake,Hyderabad,16,10,130.00,259.00,2026-07-12,8,true

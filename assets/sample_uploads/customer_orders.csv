@@ -1,0 +1,13 @@
+order_id,customer_id,customer_name,email,region,signup_date,order_date,product_category,product_name,quantity,unit_price,discount_percent,payment_method,order_status,shipping_days,total_amount
+1001,C001,Aarav Mehta,aarav.mehta@example.com,West,2025-01-14,2026-08-01,Analytics,Data Quality Toolkit,1,249.00,10,Credit Card,Delivered,3,224.10
+1002,C002,Priya Sharma,priya.sharma@example.com,North,2025-03-22,2026-08-02,Storage,Cloud Warehouse Starter,2,149.50,0,UPI,Delivered,4,299.00
+1003,C003,Rohan Verma,rohan.verma@example.com,South,2024-11-05,2026-08-03,Governance,Metadata Scanner,1,399.00,15,Net Banking,Delivered,5,339.15
+1004,C004,Neha Iyer,neha.iyer@example.com,East,2026-02-10,2026-08-04,ETL,Pipeline Monitor,3,89.00,5,Debit Card,Processing,2,253.65
+1005,C005,Kabir Khan,kabir.khan@example.com,West,2025-07-19,2026-08-05,Analytics,SQL Assistant Pro,1,179.00,0,Credit Card,Delivered,1,179.00
+1006,C006,Ananya Rao,ananya.rao@example.com,South,2024-12-30,2026-08-06,Security,Access Audit Pack,2,129.00,10,UPI,Cancelled,0,232.20
+1007,C007,Vikram Singh,vikram.singh@example.com,North,2026-04-01,2026-08-07,ETL,Pipeline Monitor,1,89.00,0,Credit Card,Delivered,6,89.00
+1008,C008,Sara Thomas,sara.thomas@example.com,East,2025-09-11,2026-08-08,Governance,Lineage Mapper,1,299.00,20,Net Banking,Delivered,4,239.20
+1009,C009,Dev Patel,dev.patel@example.com,West,2025-05-16,2026-08-09,Storage,Cloud Warehouse Starter,4,149.50,12,Debit Card,Returned,7,526.24
+1010,C010,Meera Nair,meera.nair@example.com,South,2026-01-27,2026-08-10,Analytics,Data Quality Toolkit,2,249.00,8,Credit Card,Delivered,3,458.16
+1011,C011,Ishaan Gupta,ishaan.gupta@example.com,North,2024-10-09,2026-08-11,Security,Access Audit Pack,1,129.00,0,UPI,Processing,2,129.00
+1012,C012,Tara Bose,tara.bose@example.com,East,2025-12-04,2026-08-12,Governance,Metadata Scanner,2,399.00,18,Credit Card,Delivered,5,654.36

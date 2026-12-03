@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Pilot - Enterprise Data Engineering Copilot</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Mermaid JS -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.2.4/dist/mermaid.min.js"></script>
+    <!-- Marked.js Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Auth Overlay -->
+    <div class="auth-overlay" id="auth-overlay">
+        <button class="theme-toggle-btn auth-theme-toggle" type="button" data-theme-toggle onclick="toggleTheme()" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
+            <i class="fa-solid fa-sun"></i>
+        </button>
+
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img class="brand-logo auth-brand-logo" src="/static/assets/compunnel-datapilot-logo.svg" alt="Compunnel logo">
+                <h1>AI Data Pilot</h1>
+                <p>Enterprise Data Engineering Copilot</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <h2>Sign In</h2>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <div class="auth-error" id="login-error"></div>
+                <button type="submit" class="auth-btn" id="login-btn">Sign In</button>
+                <p class="auth-toggle">No account? <a href="#" onclick="toggleAuthMode(event)">Register</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form" style="display:none;" onsubmit="handleRegister(event)">
+                <h2>Create Account</h2>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="reg-email" placeholder="Email" required>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="reg-password" placeholder="Password (min 8, upper, lower, digit)" required>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="reg-confirm" placeholder="Confirm Password" required>
+                </div>
+                <div class="auth-error" id="register-error"></div>
+                <button type="submit" class="auth-btn" id="register-btn">Create Account</button>
+                <p class="auth-toggle">Already have an account? <a href="#" onclick="toggleAuthMode(event)">Sign In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display:none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <img class="brand-logo sidebar-brand-logo" src="/static/assets/compunnel-datapilot-logo.svg" alt="Compunnel logo">
+                <div class="logo-text">
+                    <h1>AI Data Pilot</h1>
+                    <span>Enterprise Copilot</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-tab="sql">
+                    <i class="fa-solid fa-code"></i> SQL Generator
+                </a>
+                <a href="#" class="nav-item" data-tab="etl">
+                    <i class="fa-solid fa-network-wired"></i> ETL Builder
+                </a>
+                <a href="#" class="nav-item" data-tab="modeling">
+                    <i class="fa-solid fa-database"></i> Data Modeling
+                </a>
+                <a href="#" class="nav-item" data-tab="dbt">
+                    <i class="fa-solid fa-cube"></i> dbt Architect
+                </a>
+                <a href="#" class="nav-item" data-tab="quality">
+                    <i class="fa-solid fa-shield-halved"></i> Data Quality
+                </a>
+                <a href="#" class="nav-item" data-tab="profiler">
+                    <i class="fa-solid fa-chart-bar"></i> File Profiler
+                </a>
+                <a href="#" class="nav-item" data-tab="governance">
+                    <i class="fa-solid fa-book-bookmark"></i> Catalog & Lineage
+                </a>
+                <a href="#" class="nav-item" data-tab="docs">
+                    <i class="fa-solid fa-file-invoice"></i> Docs Center
+                </a>
+                <a href="#" class="nav-item" data-tab="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i> History Log
+                </a>
+            </nav>
+            
+            <div class="connection-status">
+                <div class="status-indicator" id="overall-status">
+                    <span class="dot warning"></span> Initializing...
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-header">
+                <div class="title-section">
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="page-subtitle">Platform overview and services health parameters.</p>
+                </div>
+                
+                <div class="header-right">
+                    <button class="theme-toggle-btn" type="button" data-theme-toggle onclick="toggleTheme()" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <div class="active-file-display" id="active-file-pill">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span id="active-file-name">No active file</span>
+                        <button class="remove-file-btn" onclick="clearActiveFile()">&times;</button>
+                    </div>
+                    <div class="user-profile-pill" id="user-profile-pill">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <span id="user-display-name">User</span>
+                        <span class="user-role-badge" id="user-role-badge">user</span>
+                        <button class="logout-btn" onclick="handleLogout()" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab Contents -->
+            <div class="workspace-area">
+                
+                <!-- Tab: Dashboard -->
+                <section class="tab-pane active" id="dashboard-tab">
+                    <div class="dashboard-grid">
+                        <div class="card stat-card">
+                            <h3>Welcome to AI Data Pilot</h3>
+                            <p>An enterprise-grade copilot designed for Analytics Engineers and Data Architects. Accelerate model design, ETL compilation, and metadata governance.</p>
+                            <div class="quick-upload-zone">
+                                <label for="dash-file-upload" class="upload-btn">
+                                    <i class="fa-solid fa-upload"></i> Upload CSV/Excel/Parquet Files
+                                </label>
+                                <input type="file" id="dash-file-upload" accept=".csv,.xlsx,.xls,.parquet" multiple style="display:none;" onchange="handleFileUpload(this)">
+                            </div>
+                        </div>
+
+                        <div class="card status-card">
+                            <h3>Services Infrastructure Status</h3>
+                            <div class="service-list">
+                                <div class="service-item">
+                                    <span>FastAPI Web Endpoint</span>
+                                    <span class="badge success" id="status-fastapi">Active</span>
+                                </div>
+                                <div class="service-item">
+                                    <span>PostgreSQL Database</span>
+                                    <span class="badge warning" id="status-pg">Testing...</span>
+                                </div>
+                                <div class="service-item">
+                                    <span>Redis State Cache</span>
+                                    <span class="badge warning" id="status-redis">Testing...</span>
+                                </div>
+                                <div class="service-item">
+                                    <span>Groq LLM (GPT-OSS)</span>
+                                    <span class="badge info" id="status-groq">Fallback Mode</span>
+                                </div>
+                                <div class="service-item">
+                                    <span>Apache Airflow</span>
+                                    <span class="badge info" id="status-airflow">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: SQL Generator -->
+                <section class="tab-pane" id="sql-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>Prompt SQL Spec</h3>
+                            <textarea id="sql-prompt" placeholder="Ask to generate, optimize, or fix queries. E.g. 'Aggregate orders by customer for high spenders...'"></textarea>
+                            <button class="action-btn primary" onclick="generateAsset('sql')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate SQL
+                            </button>
+                        </div>
+                        <div class="result-panel">
+                            <div class="panel-header">
+                                <h4>Generated query</h4>
+                                <div class="actions">
+                                    <button class="icon-btn" onclick="copyText('sql-output-code')"><i class="fa-regular fa-copy"></i></button>
+                                    <button class="icon-btn" onclick="exportFile('sql', 'query.sql')"><i class="fa-solid fa-download"></i></button>
+                                </div>
+                            </div>
+                            <pre><code class="language-sql" id="sql-output-code">-- Ready to generate...</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: ETL Builder -->
+                <section class="tab-pane" id="etl-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>Pipeline Requirements</h3>
+                            <textarea id="etl-prompt" placeholder="Specify inputs, cleaning operations, and outputs. E.g. 'Daily ingestion from customers CSV to postgres public schema...'"></textarea>
+                            <button class="action-btn primary" onclick="generateAsset('etl')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Build ETL Workflow
+                            </button>
+                        </div>
+                        <div class="result-panel">
+                            <div class="panel-header">
+                                <h4>Airflow DAG Code</h4>
+                                <div class="actions">
+                                    <button class="icon-btn" onclick="copyText('etl-output-code')"><i class="fa-regular fa-copy"></i></button>
+                                    <button class="icon-btn" onclick="exportFile('etl', 'dag.py')"><i class="fa-solid fa-download"></i></button>
+                                </div>
+                            </div>
+                            <pre><code class="language-python" id="etl-output-code"># Ready to generate...</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Data Modeling -->
+                <section class="tab-pane" id="modeling-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>Model Specifications</h3>
+                            <textarea id="model-prompt" placeholder="Specify dimension tables, fact tables, or relationships. E.g. 'Build a retail star schema showing sales facts...'"></textarea>
+                            <button class="action-btn primary" onclick="generateAsset('model')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Create Schema
+                            </button>
+                        </div>
+                        <div class="result-panel flex-column">
+                            <div class="panel-header">
+                                <h4>Entity-Relationship Diagram</h4>
+                                <div class="actions">
+                                    <button class="icon-btn" onclick="copyText('model-mermaid-code')"><i class="fa-regular fa-copy"></i></button>
+                                    <button class="icon-btn" onclick="exportFile('model', 'schema.mermaid')"><i class="fa-solid fa-download"></i></button>
+                                </div>
+                            </div>
+                            <div class="mermaid-container" id="er-mermaid-diagram">
+                                <div class="placeholder-text">ER diagram will render dynamically here...</div>
+                            </div>
+                            <textarea id="model-mermaid-code" style="display:none;"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: dbt Architect -->
+                <section class="tab-pane" id="dbt-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>dbt Specifications</h3>
+                            <textarea id="dbt-prompt" placeholder="Define model staging targets and assertions. E.g. 'Create customer staging model with unique key testing...'"></textarea>
+                            <button class="action-btn primary" onclick="generateAsset('dbt')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Create dbt Models
+                            </button>
+                        </div>
+                        <div class="result-panel">
+                            <div class="tab-headers">
+                                <button class="sub-tab-btn active" onclick="switchSubTab(this, 'dbt-sql')">model.sql</button>
+                                <button class="sub-tab-btn" onclick="switchSubTab(this, 'dbt-schema')">schema.yml</button>
+                                <button class="sub-tab-btn" onclick="switchSubTab(this, 'dbt-docs')">docs.md</button>
+                            </div>
+                            <div class="sub-tab-content active" id="dbt-sql">
+                                <pre><code class="language-sql" id="dbt-sql-code">-- Ready...</code></pre>
+                            </div>
+                            <div class="sub-tab-content" id="dbt-schema">
+                                <pre><code class="language-yaml" id="dbt-schema-code"># Ready...</code></pre>
+                            </div>
+                            <div class="sub-tab-content" id="dbt-docs">
+                                <pre><code class="language-markdown" id="dbt-docs-code"># Ready...</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Data Quality -->
+                <section class="tab-pane" id="quality-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>Validation Rules Spec</h3>
+                            <textarea id="quality-prompt" placeholder="Declare rules. E.g. 'Check email domains, enforce unique customer key...'"></textarea>
+                            <button class="action-btn primary" onclick="generateAsset('quality')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Build Quality Rules
+                            </button>
+                        </div>
+                        <div class="result-panel">
+                            <div class="panel-header">
+                                <h4>Quality Rules payload</h4>
+                                <div class="actions">
+                                    <button class="icon-btn" onclick="copyText('quality-output-code')"><i class="fa-regular fa-copy"></i></button>
+                                    <button class="icon-btn" onclick="exportFile('quality', 'quality_rules.json')"><i class="fa-solid fa-download"></i></button>
+                                </div>
+                            </div>
+                            <pre><code class="language-json" id="quality-output-code">{ "status": "No rules compiled yet" }</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: File Profiler -->
+                <section class="tab-pane" id="profiler-tab">
+                    <div class="profiler-layout">
+                        <div class="drop-zone" id="upload-dropzone">
+                            <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                            <h3>Drag & Drop Dataset Files</h3>
+                            <p>Supports .csv, .xlsx, and .parquet formats</p>
+                            <span class="or">OR</span>
+                            <label for="file-upload-input" class="upload-btn">Browse Files</label>
+                            <input type="file" id="file-upload-input" accept=".csv,.xlsx,.xls,.parquet" multiple style="display:none;" onchange="handleFileUpload(this)">
+                        </div>
+
+                        <div class="profile-results-container" id="profile-results" style="display:none;">
+                            <div class="profile-header">
+                                <h3>File Profiling Summary</h3>
+                                <button class="action-btn" onclick="profileDataset()"><i class="fa-solid fa-rotate"></i> Recalculate Profile</button>
+                            </div>
+                            <div class="profile-stats-grid">
+                                <div class="stat-box">
+                                    <span class="label">Total Records</span>
+                                    <span class="val" id="profile-rows">-</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="label">Features/Columns</span>
+                                    <span class="val" id="profile-cols">-</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="label">Numeric Features</span>
+                                    <span class="val" id="profile-numeric">-</span>
+                                </div>
+                            </div>
+                            <div class="profile-columns-table">
+                                <h4>Column Quality Overview</h4>
+                                <table class="dark-table" id="columns-table-body">
+                                    <!-- Rendered in JS -->
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Catalog & Lineage -->
+                <section class="tab-pane" id="governance-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>Catalog Spec</h3>
+                            <textarea id="metadata-prompt" placeholder="E.g. 'Document raw data source file to clean output model lineage...'"></textarea>
+                            <button class="action-btn primary" onclick="generateAsset('metadata')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Build Catalog & Lineage
+                            </button>
+                        </div>
+                        <div class="result-panel flex-column">
+                            <div class="tab-headers">
+                                <button class="sub-tab-btn active" onclick="switchSubTab(this, 'lineage-diagram-tab')">Lineage Visualizer</button>
+                                <button class="sub-tab-btn" onclick="switchSubTab(this, 'data-dictionary-tab')">Data Dictionary</button>
+                            </div>
+                            <div class="sub-tab-content active" id="lineage-diagram-tab">
+                                <div class="mermaid-container" id="lineage-mermaid-diagram">
+                                    <div class="placeholder-text">Lineage flow will render dynamically here...</div>
+                                </div>
+                                <textarea id="lineage-mermaid-code" style="display:none;"></textarea>
+                            </div>
+                            <div class="sub-tab-content" id="data-dictionary-tab">
+                                <table class="dark-table" id="dictionary-table-body">
+                                    <thead>
+                                        <tr>
+                                            <th>Field</th>
+                                            <th>Business Definitions / Comments</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Rendered in JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Docs Center -->
+                <section class="tab-pane" id="docs-tab">
+                    <div class="input-output-split">
+                        <div class="control-panel">
+                            <h3>Assemble Documentation</h3>
+                            <div class="form-group">
+                                <label>Target Pipeline Run ID</label>
+                                <input type="number" id="docs-run-id" placeholder="Select from history, e.g. 1" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Documentation Profile</label>
+                                <select id="docs-profile-type">
+                                    <option value="technical">Technical Engineering Guide</option>
+                                    <option value="business">Business User Dictionary</option>
+                                    <option value="architecture">Warehouse Architecture Guide</option>
+                                </select>
+                            </div>
+                            <button class="action-btn primary" onclick="generateDocumentation()">
+                                <i class="fa-solid fa-file-export"></i> Render Documentation
+                            </button>
+                        </div>
+                        <div class="result-panel">
+                            <div class="panel-header">
+                                <h4>Rendered Documentation</h4>
+                                <div class="actions">
+                                    <button class="icon-btn" onclick="copyText('docs-output-rendered')"><i class="fa-regular fa-copy"></i></button>
+                                    <button class="icon-btn" onclick="exportFile('docs', 'pipeline_docs.md')"><i class="fa-solid fa-download"></i></button>
+                                </div>
+                            </div>
+                            <div class="rendered-docs" id="docs-output-rendered">
+                                <p class="placeholder-text">Documentation results will render here...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: History Log -->
+                <section class="tab-pane" id="history-tab">
+                    <div class="history-table-container">
+                        <h3>Recent Agent Generations</h3>
+                        <table class="dark-table" id="history-table-body">
+                            <thead>
+                                <tr>
+                                    <th>Run ID</th>
+                                    <th>Agent Module</th>
+                                    <th>Executed Action / Prompt</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rendered in JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- AI Explanation Mode Panel (Footer Panel) -->
+            <footer class="explanation-mode-panel" id="explanation-panel">
+                <div class="panel-toggle" onclick="toggleExplanation()">
+                    <span><i class="fa-solid fa-robot"></i> AI Explanation Mode</span>
+                    <i class="fa-solid fa-chevron-up" id="explanation-chevron"></i>
+                </div>
+                <div class="panel-body-grid" id="explanation-body" style="display:none;">
+                    <div class="exp-block">
+                        <h5>Why This Was Generated</h5>
+                        <p id="exp-why">No active artifact compiled.</p>
+                    </div>
+                    <div class="exp-block">
+                        <h5>Business & Data Rules</h5>
+                        <p id="exp-business">No active ruleset.</p>
+                    </div>
+                    <div class="exp-block">
+                        <h5>Optimization Factors</h5>
+                        <p id="exp-opt">No optimizations logged.</p>
+                    </div>
+                    <div class="exp-block">
+                        <h5>Expected Output Model</h5>
+                        <p id="exp-output">No expected model mapped.</p>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>

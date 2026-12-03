@@ -1,0 +1,63 @@
+# ============================================================
+# DataForge AI — .gitignore
+# ============================================================
+
+# --- Secrets & Environment ---
+.env
+.env.local
+.env.*.local
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.pyo
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Testing ---
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.xml
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*.suo
+*.user
+*.workspace
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Database files ---
+*.db
+*.sqlite3
+
+# --- Docker ---
+*.log
+
+# --- Uploads (runtime user data) ---
+uploads/*
+!uploads/.gitkeep
+
+# --- Assets (generated locally, not tracked) ---
+# Uncomment below if you do NOT want to track portfolio assets in git
+# assets/
+
+# --- Lock files (keep requirements-lock.txt for reproducibility) ---
+# requirements-lock.txt

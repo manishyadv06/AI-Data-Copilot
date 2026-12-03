@@ -1,0 +1,11 @@
+ticket_id,customer_id,created_at,channel,priority,category,issue_summary,assigned_team,status,first_response_minutes,resolution_hours,customer_satisfaction
+T-5001,C001,2026-08-01 09:12:00,Email,High,Data Quality,Duplicate records in daily load,DataOps,Resolved,18,6.5,5
+T-5002,C004,2026-08-01 11:45:00,Chat,Medium,ETL,Pipeline failed during transform,Platform,Resolved,7,3.0,4
+T-5003,C009,2026-08-02 14:20:00,Phone,Low,Billing,Invoice discount mismatch,Finance,Closed,25,9.0,3
+T-5004,C006,2026-08-03 10:05:00,Email,High,Security,Access review export missing rows,Security,Resolved,14,5.0,5
+T-5005,C012,2026-08-04 16:30:00,Chat,Medium,Governance,Lineage diagram not rendering,DataOps,Open,9,,
+T-5006,C003,2026-08-05 13:15:00,Email,Critical,Storage,Warehouse query timeout,Platform,Resolved,12,2.5,4
+T-5007,C008,2026-08-06 08:50:00,Chat,Low,Metadata,Column descriptions need update,DataOps,Closed,11,12.0,5
+T-5008,C010,2026-08-07 17:40:00,Email,Medium,Analytics,Generated SQL missing filter,Analytics,Resolved,21,4.0,4
+T-5009,C002,2026-08-08 15:05:00,Phone,High,ETL,Late source file arrival,Platform,Open,35,,
+T-5010,C005,2026-08-09 12:10:00,Chat,Medium,Data Quality,Null values above threshold,DataOps,Resolved,8,7.5,4
