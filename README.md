@@ -1,7 +1,5 @@
 
 
-# DataForge AI
-
 **AI-Powered Data Engineering Copilot**
 
 [![CI](https://github.com/HexCrystal69/AI_Data_Engineer_Copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/HexCrystal69/AI_Data_Engineer_Copilot/actions)
