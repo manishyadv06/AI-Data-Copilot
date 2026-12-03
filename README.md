@@ -15,22 +15,9 @@
 
 ## Overview
 
-**DataForge AI** is an enterprise-grade, AI-powered data engineering assistant that uses a **LangGraph multi-agent architecture** to automate the most time-consuming tasks in the modern data stack.
+**AI Data Pilot** is an enterprise-grade, AI-powered data engineering assistant that uses a **LangGraph multi-agent architecture** to automate the most time-consuming tasks in the modern data stack.
 
 Upload a dataset, describe what you need, and DataForge AI routes your request to the right specialized AI agent — generating production-ready SQL queries, Airflow ETL DAGs, dbt transformation models, data quality assertions, schema diagrams, metadata catalogs, and documentation — all in seconds.
-
----
-
-## Why DataForge AI?
-
-| Traditional Workflow | With DataForge AI |
-|---|---|
-| Write SQL manually, debug for hours | Generate optimized SQL with business logic explanation in seconds |
-| Build Airflow DAGs from scratch | Describe your pipeline, receive complete Python DAG code |
-| Design schemas in external tools | Generate star/snowflake ER diagrams from a text prompt |
-| Write dbt models manually | Auto-generate staging models, tests, and docs YAML |
-| Run custom profiling scripts | Upload CSV/Excel/Parquet and get instant column-level statistics |
-| Document pipelines manually | Generate business, technical, and data dictionary docs on demand |
 
 ---
 
@@ -68,39 +55,6 @@ Upload a dataset, describe what you need, and DataForge AI routes your request t
 - **First-User Auto-Promotion** — First registered user automatically becomes admin
 - **50MB Upload Guard** — Server-side file size enforcement
 - **Environment Secret Isolation** — No secrets hardcoded; all loaded from environment
-
----
-
-## Architecture Diagram
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        DataForge AI System                          │
-│                                                                     │
-│   Browser / API Client                                              │
-│        │                                                            │
-│        ▼                                                            │
-│   ┌─────────┐     ┌───────────┐     ┌────────────────────────────┐ │
-│   │ FastAPI │────▶│ JWT Auth  │────▶│     LangGraph Supervisor   │ │
-│   │ Backend │     │ + RBAC    │     │                            │ │
-│   └────┬────┘     └───────────┘     │  ┌──────┐  ┌─────────┐   │ │
-│        │                            │  │ SQL  │  │   ETL   │   │ │
-│        │ ┌──────────────────────┐   │  │Agent │  │  Agent  │   │ │
-│        ├─│ Prometheus Metrics   │   │  └──────┘  └─────────┘   │ │
-│        │ └──────────────────────┘   │  ┌──────────┐ ┌───────┐  │ │
-│        │                            │  │ Modeling │ │  dbt  │  │ │
-│        ▼                            │  │  Agent   │ │ Agent │  │ │
-│   ┌─────────┐   ┌─────────────┐     │  └──────────┘ └───────┘  │ │
-│   │Postgres │   │   Redis     │     │  ┌──────────┐ ┌────────┐ │ │
-│   │   DB    │   │   Cache     │     │  │ Profiling│ │Quality │ │ │
-│   └─────────┘   └─────────────┘     │  │  Agent   │ │ Agent  │ │ │
-│                                     │  └──────────┘ └────────┘ │ │
-│   ┌─────────┐   ┌─────────────┐     │  ┌──────────────────────┐│ │
-│   │ Airflow │   │    Groq     │◀────│  │   Metadata Agent     ││ │
-│   │  DAGs   │   │ (GPT-OSS)   │     │  └──────────────────────┘│ │
-│   └─────────┘   └─────────────┘     └────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────┘
-```
 
 ---
 
